@@ -15,15 +15,15 @@ void solve() {
 
     // part_2
     // sort just val one behind, that makes robot to move fatthest
-    vector<int>rank(256,6);
-    rank['r']=0;
-    rank['v']=1;
-    rank['b']=2;
-    rank['g']=3;
-    rank['y']=4;
-    rank['o']=5;
+    vector<int>rank(26,6);
+    rank['r'-'a']=0;
+    rank['v'-'a']=1;
+    rank['b'-'a']=2;
+    rank['g'-'a']=3;
+    rank['y'-'a']=4;
+    rank['o'-'a']=5;
     sort(s.begin(),s.end(),[&](auto x,auto y){
-        return rank[x]<rank[y];
+        return rank[x-'a']<rank[y-'a'];
     });
 
     // common for part_1 and part_2 -> don't custom sort for part_1
