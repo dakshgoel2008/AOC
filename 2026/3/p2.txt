@@ -1,0 +1,33 @@
+/**
+    author:  UG_BEAST
+**/
+
+void solve() {
+    vector<string>a;
+    string line;
+    while(getline(cin,line)){
+        a.push_back(line);
+    }
+    int n=a.size();
+    int m=a[0].size();
+    map<pair<int,int>,int>mp;
+    for(int i=0;i<n;++i){
+        for(int j=0;j<m;++j){
+            if(a[i][j]=='#')mp[{i,j}]=1;
+        }
+    }
+    int ans=0;
+    for(auto i:mp){
+        auto [x1,y1]=i.first;
+        for(auto j:mp){
+            auto [x2,y2]=j.first;
+            if(i.first==j.first)continue;
+            int dx=x2-x1;
+            int dy=y2-y1;
+            int x3=x1-dy, y3=y1+dx;
+            int x4=x2-dy, y4=y2+dx;
+            if(mp.count({x3,y3})&&mp.count({x4,y4}))ans++;
+        }
+    }
+    cout<<ans/4<<endl;
+}
