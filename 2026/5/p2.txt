@@ -1,0 +1,84 @@
+/**
+    author:  UG_BEAST
+**/
+void solve() {
+    string s; getline(cin, s);
+    int n = s.size();
+    set<ll> st;
+
+    function<void(ll)> dfs = [&](ll cur) {
+        if(cur>9999||st.count(cur))return;
+        st.insert(cur);
+
+        for (int i = 0; i < n;) {
+            if (s[i]=='[' || s[i]==']' || s[i]==' ') {
+                i++;
+                continue;
+            }
+            ll nxt=cur;
+            if (s[i]=='*') {
+                i++;
+                ll t = 0;
+                while (i<n && s[i] != ']') {
+                    t = t * 10 + (s[i] - '0');
+                    i++;
+                }
+                nxt = cur * t;
+            }
+            else if (s[i] == '/') {
+                i++;
+                ll t = 0;
+                while (i < n && s[i] != ']') {
+                    t = t * 10 + (s[i] - '0');
+                    i++;
+                }
+                nxt = cur / t;
+            }
+            else if (s[i] == 'o') {
+                while (i < n && s[i] != ']') i++;
+                ostringstream oss;
+                oss << oct << cur;
+                nxt = stoll(oss.str());
+            }
+            else if (s[i] == 'b') {
+                while (i < n && s[i] != ']') i++;
+                nxt = cur / 10;
+            }
+            else {
+                string t;
+                bool hai = false;
+                while (i < n && s[i] != ']') {
+                    if (s[i] == '-') hai = true;
+                    t += s[i];
+                    i++;
+                }
+                if (!hai) {
+                    nxt = stoll((cur == 0 ? "" : to_string(cur)) + t);
+                } else {
+                    string p = to_string(cur);
+                    int p1 = 0, p2 = 0, j = 0;
+                    while (t[j] != '-') {
+                        p1 = p1 * 10 + (t[j] - '0');
+                        j++;
+                    }
+                    j += 2; // skip "->"
+                    while (j < t.size()) {
+                        p2 = p2 * 10 + (t[j] - '0');
+                        j++;
+                    }
+                    for (auto& c : p) {
+                        if (c == '0' + p1) c = '0' + p2;
+                    }
+                    nxt = stoll(p);
+                }
+            }
+            dfs(nxt);
+        }
+    };
+
+    dfs(0);
+
+    ll total = 0;
+    for (auto x : st) total += x;
+    cout << total << endl;
+}
