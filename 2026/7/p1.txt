@@ -1,0 +1,46 @@
+/**
+    author:  UG_BEAST
+**/
+
+unordered_map<string,pair<string,string>>mid;       // between
+unordered_map<string,pair<int,int>>at;
+unordered_map<string,pair<string,pair<int,int>>>from;
+
+pair<int,int> dfs(const string& s){
+    if(at.count(s))return at[s];    // already got
+    // depends on another node:
+    if(from.count(s)){
+        auto[u,p]=from[s];
+        auto[x,y]=dfs(u);
+        return at[s]={x+p.first, y+p.second};
+    }
+    auto[u,v]=mid[s];       // mid of two other stuffs
+    auto[x1,y1]=dfs(u);
+    auto[x2,y2]=dfs(v);
+    return at[s]={(x1+x2)/2, (y1+y2)/2};
+};
+
+void solve() {
+    string s,tmp,t,u,v;
+    ll x,y;
+    char c;
+    while(cin>>s>>tmp>>t){
+        if(t=="between"){
+            cin>>u>>tmp>>v;
+            mid[s]={u,v};
+        }
+        else if(t=="at"){
+            cin>>x>>c>>y;
+            at[s]={x,y};
+        }
+        else{
+            int pos=t.find(',');
+            x=stoi(t.substr(0,pos));
+            y=stoi(t.substr(pos+1));
+            cin>>tmp>>u;
+            from[s]={u,{x,y}};
+        }
+    }
+    auto [nx,ny]=dfs("x");
+    cout<<nx<<","<<ny<<endl;
+}
